@@ -129,9 +129,11 @@ let D = null; const loadD = () => D ? Promise.resolve(D) : fetch('data/wiki.json
 
 const DL_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>';
 const PLAY_URL = 'jogar/';
-const DL_BTN = (t) => `<a class="btn primary" href="IchimeiOnline.apk" download="IchimeiOnline.apk">${DL_ICON}${t || 'Baixar para Android'}</a>`;
+/* no PC o botão do Windows vem primeiro e o do Android fica secundário (antes o APK vinha em destaque e quem estava no PC baixava o arquivo errado) */
+const IS_PC = !/Android|iPhone|iPad/i.test(navigator.userAgent);
+const DL_BTN = (t) => `<a class="btn ${IS_PC ? 'ghost' : 'primary'}" href="IchimeiOnline.apk" download="IchimeiOnline.apk">${DL_ICON}${t || 'Baixar para Android'}</a>`;
 const WIN_ICON = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10 4.5v7H3zM11 4.4 21 3v8.5H11zM3 12.5h7v7l-7-1zM11 12.5h10V21l-10-1.4z"/></svg>';
-const PC_BTN = `<a class="btn primary" href="IchimeiOnline.exe" download="IchimeiOnline.exe">${WIN_ICON}Baixar para Windows</a>`;
+const PC_BTN = `<a class="btn ${IS_PC ? 'primary' : 'ghost'}" href="IchimeiOnline.exe" download="IchimeiOnline.exe">${WIN_ICON}Baixar para Windows (PC)</a>`;
 const PLAY_BTN = `<a class="btn ghost" href="${PLAY_URL}" target="_blank" rel="noopener">Jogar no navegador</a>`;
 
 /* ---------- dados derivados ---------- */
@@ -172,7 +174,7 @@ P.inicio = () => `
   <img class="icon" src="img/icone.png" alt="Ícone do Ichimei Online">
   <div><div class="eyebrow">MMORPG 3D · Android · Navegador</div><h1>Ichimei Online</h1>
   <p class="lead">Uma torre de cem andares acima das nuvens. Cada andar tem sua cidade, seu chefe, suas masmorras e seus segredos. E você tem uma vida só.</p>
-  <div class="btns">${DL_BTN()}${PC_BTN}${PLAY_BTN}<a class="btn ghost" href="#/wiki">Abrir a wiki</a></div>
+  <div class="btns">${IS_PC ? PC_BTN + DL_BTN() : DL_BTN() + PC_BTN}${PLAY_BTN}<a class="btn ghost" href="#/wiki">Abrir a wiki</a></div>
   <div class="meta">Versão 0.1.23 · Android (12 MB) e Windows 10/11 (24 MB) · joga offline</div></div>
 </div></div>
 <section class="band"><div class="wrap"><h2>O mundo</h2><p class="sub">Vilas com moradores que têm rotina própria, lagos cheios de vida, ruínas pelo campo e masmorras com salas secretas e portais.</p>
@@ -196,7 +198,7 @@ P.inicio = () => `
 <section class="band" id="baixar"><div class="wrap">${P.dlbox()}</div></section>`;
 P.dlbox = () => `<div class="dlbox"><div><h2>Baixar o Ichimei Online</h2><dl>
   <dt>Versão</dt><dd>0.1.23 (modo offline)</dd><dt>Android</dt><dd>7.0 ou mais novo · 12 MB</dd><dt>Windows</dt><dd>10 ou 11 · 24 MB · um arquivo só, sem instalar</dd><dt>Multijogador</dt><dd>Em breve</dd><dt>SHA-256 do APK</dt><dd style="font-family:monospace;font-size:12px;word-break:break-all">a2d395119d87d623fa6e96bde049539f9b374134a824556cd28ffaf3a96f3497</dd></dl>
-  </div><div class="btns" style="flex-direction:column">${DL_BTN('Baixar APK (Android)')}${PC_BTN}${PLAY_BTN}</div></div>`;
+  </div><div class="btns" style="flex-direction:column">${IS_PC ? PC_BTN + DL_BTN('Baixar APK (Android)') : DL_BTN('Baixar APK (Android)') + PC_BTN}${PLAY_BTN}</div></div>`;
 P.baixar = () => `<section class="band"><div class="wrap">${P.dlbox()}
 <h2 style="margin-top:46px">No PC (Windows)</h2><p class="sub">Dois jeitos, os dois jogam offline e guardam o progresso.</p>
 <div class="grid2"><div class="card"><h3>Programa para Windows</h3><p>Baixe o <b>IchimeiOnline.exe</b> e abra com dois cliques. É um arquivo só, não precisa instalar. Se o Windows mostrar “O Windows protegeu o computador”, clique em <b>Mais informações → Executar assim mesmo</b> (acontece com todo programa novo sem assinatura paga). Precisa do Edge WebView2, que já vem no Windows 10 e 11 atualizados. SHA-256: <code style="font-size:11px;word-break:break-all">0c2b2235389dfb1ba0e99309a10f21fa9bad5b47bc918aa369ecd5337cffe60e</code></p></div>
