@@ -117,7 +117,7 @@ td.n{font-variant-numeric:tabular-nums;text-align:right}th.n{text-align:right}
   </nav>
 </div></header>
 <main id="app"></main>
-<footer><div class="wrap"><span>Ichimei Online · 一命 · versão 0.1.29</span><span>Uma torre. Cem andares. Uma vida.</span></div></footer>
+<footer><div class="wrap"><span>Ichimei Online · 一命 · versão 0.1.30</span><span>Uma torre. Cem andares. Uma vida.</span></div></footer>
 
 <script>
 const $ = s => document.querySelector(s), app = $('#app');
@@ -175,7 +175,7 @@ P.inicio = () => `
   <div><div class="eyebrow">MMORPG 3D · Android · Navegador</div><h1>Ichimei Online</h1>
   <p class="lead">Uma torre de cem andares acima das nuvens. Cada andar tem sua cidade, seu chefe, suas masmorras e seus segredos. E você tem uma vida só.</p>
   <div class="btns">${IS_PC ? PC_BTN + DL_BTN() : DL_BTN() + PC_BTN}${PLAY_BTN}<a class="btn ghost" href="#/wiki">Abrir a wiki</a></div>
-  <div class="meta">Versão 0.1.29 · Android (12 MB) e Windows 10/11 (24 MB) · joga offline</div></div>
+  <div class="meta">Versão 0.1.30 · Android (12 MB) e Windows 10/11 (24 MB) · joga offline</div></div>
 </div></div>
 <section class="band"><div class="wrap"><h2>O mundo</h2><p class="sub">Vilas com moradores que têm rotina própria, lagos cheios de vida, ruínas pelo campo e masmorras com salas secretas e portais.</p>
 <div class="gallery">
@@ -186,7 +186,7 @@ P.inicio = () => `
   <figure><img src="img/portal.jpg" alt="Portal" loading="lazy"><figcaption>Portais</figcaption></figure>
   <figure><img src="img/chefe.jpg" alt="Arena do chefe" loading="lazy"><figcaption>Um chefe por andar</figcaption></figure>
 </div></div></section>
-<section class="band"><div class="wrap"><h2>O que tem no jogo</h2><p class="sub">Tudo isso já está na versão 0.1.29. A wiki explica cada parte em detalhe.</p>
+<section class="band"><div class="wrap"><h2>O que tem no jogo</h2><p class="sub">Tudo isso já está na versão 0.1.30. A wiki explica cada parte em detalhe.</p>
 <div class="grid3">
   <a class="card" href="#/wiki/como-jogar"><h3>Uma vida só</h3><p>Morreu, acabou: seu nome vai para o Memorial. Cada luta pesa.</p></a>
   <a class="card" href="#/wiki/andares"><h3>100 andares</h3><p>Dez capítulos, dez biomas, cem cidades e cem chefes com história própria.</p></a>
@@ -197,7 +197,7 @@ P.inicio = () => `
 </div></div></section>
 <section class="band" id="baixar"><div class="wrap">${P.dlbox()}</div></section>`;
 P.dlbox = () => `<div class="dlbox"><div><h2>Baixar o Ichimei Online</h2><dl>
-  <dt>Versão</dt><dd>0.1.29 (modo offline)</dd><dt>Android</dt><dd>7.0 ou mais novo · 12 MB</dd><dt>Windows</dt><dd>10 ou 11 · 24 MB · um arquivo só, sem instalar</dd><dt>Multijogador</dt><dd>Em breve</dd><dt>SHA-256 do APK</dt><dd style="font-family:monospace;font-size:12px;word-break:break-all">7f4105027c8165a135a84946ea5b3c9ffa8934eac231c4700d98bfee68d38bf6</dd></dl>
+  <dt>Versão</dt><dd>0.1.30 (modo offline)</dd><dt>Android</dt><dd>7.0 ou mais novo · 12 MB</dd><dt>Windows</dt><dd>10 ou 11 · 24 MB · um arquivo só, sem instalar</dd><dt>Multijogador</dt><dd>Em breve</dd><dt>SHA-256 do APK</dt><dd style="font-family:monospace;font-size:12px;word-break:break-all">a97017d3dd335121d559d018dbb38404408d02df2548165a7350985fe5cc23b2</dd></dl>
   </div><div class="btns" style="flex-direction:column">${IS_PC ? PC_BTN + DL_BTN('Baixar APK (Android)') : DL_BTN('Baixar APK (Android)') + PC_BTN}${PLAY_BTN}</div></div>`;
 P.baixar = () => `<section class="band"><div class="wrap">${P.dlbox()}
 <h2 style="margin-top:46px">No PC (Windows)</h2><p class="sub">Dois jeitos, os dois jogam offline e guardam o progresso.</p>
@@ -330,7 +330,7 @@ P['wiki:monstro'] = (id) => { const m = D.mobs[id]; if (!m) return '<p class="em
   ${m[11] ? `<dt>Item único</dt><dd>${esc(m[11][1])} (${esc(SLOT_NM[m[11][0]] || m[11][0])}) ${rarTag(m[11][2])} · chance de ${(m[11][3] * 100).toLocaleString('pt-BR', { maximumFractionDigits:1 })}%</dd>` : ''}</dl>`; };
 
 P['wiki:chefes'] = () => `<h1>Chefes</h1><p class="lead">Um chefe por andar, no fundo da masmorra principal. O último de cada capítulo é um chefe de capítulo. Todo chefe deixa cair dois itens únicos garantidos.</p>
-<h2>Como a luta funciona</h2><ul><li><b>A sala tranca.</b> Ao entrar na arena sobe uma parede de fogo. Não dá para sair nem usar o pergaminho de retorno até o chefe morrer.</li><li><b>O chefe acompanha você.</b> Ele nasce com força calculada pelo seu ataque, crítico e vida: quanto mais forte você estiver, mais forte ele vem. Nunca fica mais fraco do que o andar pede.</li><li><b>Não fique colado.</b> De perto ele alterna varredura na frente e pisão em volta, sempre com aviso no chão.</li><li><b>Fases.</b> A 60% de vida ele se enfurece e ganha golpes novos; a 25% entra na fase final, mais rápido e mais forte. O chefe de cada 10 andares muda a 70% e 35%.</li><li><b>Subir não tem volta.</b> A escada pede confirmação.</li><li><b>Chefe de campo</b> (evento com estrela no mapa) também acompanha o seu nível, um pouco mais fraco que o do andar.</li></ul>
+<h2>Como a luta funciona</h2><ul><li><b>A sala tranca.</b> Ao entrar na arena sobe uma parede de fogo. Não dá para sair nem usar o pergaminho de retorno até o chefe morrer.</li><li><b>O chefe acompanha você.</b> Ele nasce com força calculada pelo seu ataque, crítico e vida: quanto mais forte você estiver, mais forte ele vem. Nunca fica mais fraco do que o andar pede.</li><li><b>Não fique colado.</b> De perto ele alterna varredura na frente e pisão em volta, sempre com aviso no chão.</li><li><b>Postura.</b> A barra dourada embaixo da vida do chefe enche com seus golpes (crítico, golpe carregado e aparar enchem mais). Cheia, ele fica atordoado 3 s e leva 35% a mais de dano.</li><li><b>Esquiva perfeita.</b> Rolar bem na hora do golpe dá câmera lenta e crítico garantido no próximo ataque.</li><li><b>Aparar (G).</b> Defender no instante do golpe anula o dano e deixa o inimigo aberto.</li><li><b>Golpe carregado (T).</b> Meio segundo parado preparando, depois um golpe pesado em área. Se apanhar no meio, perde.</li><li><b>Fases.</b> A 60% de vida ele se enfurece e ganha golpes novos; a 25% entra na fase final, mais rápido e mais forte. O chefe de cada 10 andares muda a 70% e 35%.</li><li><b>Subir não tem volta.</b> A escada pede confirmação.</li><li><b>Chefe de campo</b> (evento com estrela no mapa) também acompanha o seu nível, um pouco mais fraco que o do andar.</li></ul>
 <div class="tblwrap"><table><thead><tr><th class="n">Andar</th><th>Chefe</th><th>Traços</th><th>Itens únicos</th></tr></thead><tbody>${D.floors.map(f => `<tr><td class="n"><a href="#/wiki/andar/${f.f}">${f.f}</a></td><td><b>${esc(f.boss.name)}</b>${f.boss.chief ? ' <span class="tag">capítulo</span>' : ''}</td><td>${elTag(f.boss.el)}${f.boss.affs.map(affxTag).join('')}</td><td>${f.boss.uq.map(u => esc(u.name)).join('<br>')}</td></tr>`).join('')}</tbody></table></div>`;
 
 P['wiki:missoes'] = () => `<h1>Missões</h1><p class="lead">Quatro tipos de missão: a principal de cada andar, pedidos de moradores, eventos que acontecem na cidade e segredos escondidos no campo.</p>
