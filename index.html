@@ -117,7 +117,7 @@ td.n{font-variant-numeric:tabular-nums;text-align:right}th.n{text-align:right}
   </nav>
 </div></header>
 <main id="app"></main>
-<footer><div class="wrap"><span>Ichimei Online · 一命 · versão 0.1.139</span><span>Uma torre. Cem andares. Uma vida.</span></div></footer>
+<footer><div class="wrap"><span>Ichimei Online · 一命 · versão 0.1.140</span><span>Uma torre. Cem andares. Uma vida.</span></div></footer>
 
 <script>
 const $ = s => document.querySelector(s), app = $('#app');
@@ -176,7 +176,7 @@ P.inicio = () => `
   <div><div class="eyebrow">RPG 3D · Windows · Android · Navegador</div><h1>Ichimei Online</h1>
   <p class="lead">Uma torre de cem andares acima das nuvens. Cada andar tem sua cidade, seu chefe, suas masmorras e seus segredos. E você tem uma vida só.</p>
   <div class="btns">${IS_PC ? PC_BTN + PLAY_BTN + DL_BTN() : DL_BTN() + PLAY_BTN + PC_BTN}<a class="btn ghost" href="#/wiki">Abrir a wiki</a></div>
-  <div class="meta">Versão 0.1.139 · Android (77 MB) e Windows 10/11 (94 MB) · joga offline<br>Os dois se atualizam sozinhos quando sai versão nova.</div></div>
+  <div class="meta">Versão 0.1.140 · Android (77 MB) e Windows 10/11 (94 MB) · joga offline<br>Os dois se atualizam sozinhos quando sai versão nova.</div></div>
 </div></div>
 <section class="band"><div class="wrap"><h2>O mundo</h2><p class="sub">Imagens tiradas de dentro do jogo, na versão atual.</p>
 <div class="gallery">
@@ -190,7 +190,7 @@ P.inicio = () => `
   <figure><img src="img/dunas.jpg" alt="Desertos" loading="lazy"><figcaption>Desertos</figcaption></figure>
   <figure><img src="img/cristal.jpg" alt="Campos de cristal à noite" loading="lazy"><figcaption>Campos de cristal à noite</figcaption></figure>
 </div></div></section>
-<section class="band"><div class="wrap"><h2>O que tem no jogo</h2><p class="sub">Tudo isso já está na versão 0.1.139. A wiki explica cada parte em detalhe.</p>
+<section class="band"><div class="wrap"><h2>O que tem no jogo</h2><p class="sub">Tudo isso já está na versão 0.1.140. A wiki explica cada parte em detalhe.</p>
 <div class="grid3">
   <a class="card" href="#/wiki/como-jogar"><h3>Uma vida só</h3><p>Morreu, acabou: seu nome vai para o Memorial. Cada luta pesa.</p></a>
   <a class="card" href="#/wiki/andares"><h3>100 andares</h3><p>Dez capítulos, dez biomas, cem cidades e cem chefes com história própria.</p></a>
@@ -201,7 +201,7 @@ P.inicio = () => `
 </div></div></section>
 <section class="band" id="baixar"><div class="wrap">${P.dlbox()}</div></section>`;
 P.dlbox = () => `<div class="dlbox"><div><h2>Baixar o Ichimei Online</h2><dl>
-  <dt>Versão</dt><dd>0.1.139 (modo offline)</dd><dt>Android</dt><dd>7.0 ou mais novo · 77 MB · se atualiza sozinho</dd><dt>Windows</dt><dd>10 ou 11 · 94 MB · um arquivo só, sem instalar</dd><dt>Multijogador</dt><dd>Em breve</dd><dt>SHA-256 do APK</dt><dd style="font-family:monospace;font-size:12px;word-break:break-all">8f73199866c16e9e0dc714f451376d274c932dcd5d3cabdf6f0afd5c84ba9d19</dd></dl>
+  <dt>Versão</dt><dd>0.1.140 (modo offline)</dd><dt>Android</dt><dd>7.0 ou mais novo · 77 MB · se atualiza sozinho</dd><dt>Windows</dt><dd>10 ou 11 · 94 MB · um arquivo só, sem instalar</dd><dt>Multijogador</dt><dd>Em breve</dd><dt>SHA-256 do APK</dt><dd style="font-family:monospace;font-size:12px;word-break:break-all">8f73199866c16e9e0dc714f451376d274c932dcd5d3cabdf6f0afd5c84ba9d19</dd></dl>
   </div><div class="btns" style="flex-direction:column">${IS_PC ? PC_BTN + PLAY_BTN + DL_BTN() : DL_BTN() + PLAY_BTN + PC_BTN}</div></div>`;
 P.baixar = () => `<section class="band"><div class="wrap">${P.dlbox()}
 <h2 style="margin-top:46px">No PC (Windows)</h2><p class="sub">Dois jeitos, os dois jogam offline e guardam o progresso.</p>
@@ -251,7 +251,8 @@ P['wiki:controles'] = () => `<h1>Controles</h1><p class="lead">Todas as teclas p
 <h2>Teclado</h2><div class="tblwrap"><table><thead><tr><th>Ação</th><th>Teclas</th></tr></thead><tbody>${D.KBA.map(([, n, k]) => `<tr><td>${esc(n)}</td><td>${k.map(x => `<span class="kbd">${esc(({ ' ':'Espaço', shift:'Shift', control:'Ctrl', enter:'Enter', escape:'Esc', arrowup:'↑', arrowdown:'↓', arrowleft:'←', arrowright:'→' })[x] || x.toUpperCase())}</span>`).join(' ')}</td></tr>`).join('')}</tbody></table></div>
 <h2>Celular e tela de toque</h2><ul>
 <li><b>Andar:</b> toque e arraste no lado esquerdo da tela. Um controle aparece onde o dedo encostou.</li>
-<li><b>Câmera:</b> arraste no lado direito da tela.</li>
+<li><b>Câmera:</b> arraste no lado direito da tela. No meio da briga, arraste o dedo no próprio botão da espada: o herói continua batendo e a câmera gira. Os outros botões de golpe fazem o mesmo.</li>
+<li><b>Mira:</b> ao atacar, o herói vira sozinho para o monstro mais perto. Para escolher outro, empurre o direcional ou gire a câmera para o lado dele. Em primeira pessoa, a mira gruda no monstro que está mais perto do centro. Dá para desligar no menu do jogo, em Mira automática.</li>
 <li><b>Ações:</b> os botões no canto inferior direito atacam, usam habilidades, poção, investida, rolamento e pulo. O botão ⇄ troca entre os dois conjuntos de habilidades.</li>
 <li><b>Guardar a arma:</b> toque nos três pontinhos, em cima, e no botão da espada.</li>
 <li><b>Voltar do Android:</b> um toque fecha o menu aberto; dois toques rápidos saem do jogo.</li></ul>
