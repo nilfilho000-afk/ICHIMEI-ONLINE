@@ -117,7 +117,7 @@ td.n{font-variant-numeric:tabular-nums;text-align:right}th.n{text-align:right}
   </nav>
 </div></header>
 <main id="app"></main>
-<footer><div class="wrap"><span>Ichimei Online · 一命 · versão 0.1.137</span><span>Uma torre. Cem andares. Uma vida.</span></div></footer>
+<footer><div class="wrap"><span>Ichimei Online · 一命 · versão 0.1.138</span><span>Uma torre. Cem andares. Uma vida.</span></div></footer>
 
 <script>
 const $ = s => document.querySelector(s), app = $('#app');
@@ -176,7 +176,7 @@ P.inicio = () => `
   <div><div class="eyebrow">RPG 3D · Windows · Android · Navegador</div><h1>Ichimei Online</h1>
   <p class="lead">Uma torre de cem andares acima das nuvens. Cada andar tem sua cidade, seu chefe, suas masmorras e seus segredos. E você tem uma vida só.</p>
   <div class="btns">${IS_PC ? PC_BTN + PLAY_BTN + DL_BTN() : DL_BTN() + PLAY_BTN + PC_BTN}<a class="btn ghost" href="#/wiki">Abrir a wiki</a></div>
-  <div class="meta">Versão 0.1.137 · Android (77 MB) e Windows 10/11 (94 MB) · joga offline<br>Os dois se atualizam sozinhos quando sai versão nova.</div></div>
+  <div class="meta">Versão 0.1.138 · Android (77 MB) e Windows 10/11 (94 MB) · joga offline<br>Os dois se atualizam sozinhos quando sai versão nova.</div></div>
 </div></div>
 <section class="band"><div class="wrap"><h2>O mundo</h2><p class="sub">Imagens tiradas de dentro do jogo, na versão atual.</p>
 <div class="gallery">
@@ -190,18 +190,18 @@ P.inicio = () => `
   <figure><img src="img/dunas.jpg" alt="Desertos" loading="lazy"><figcaption>Desertos</figcaption></figure>
   <figure><img src="img/cristal.jpg" alt="Campos de cristal à noite" loading="lazy"><figcaption>Campos de cristal à noite</figcaption></figure>
 </div></div></section>
-<section class="band"><div class="wrap"><h2>O que tem no jogo</h2><p class="sub">Tudo isso já está na versão 0.1.137. A wiki explica cada parte em detalhe.</p>
+<section class="band"><div class="wrap"><h2>O que tem no jogo</h2><p class="sub">Tudo isso já está na versão 0.1.138. A wiki explica cada parte em detalhe.</p>
 <div class="grid3">
   <a class="card" href="#/wiki/como-jogar"><h3>Uma vida só</h3><p>Morreu, acabou: seu nome vai para o Memorial. Cada luta pesa.</p></a>
   <a class="card" href="#/wiki/andares"><h3>100 andares</h3><p>Dez capítulos, dez biomas, cem cidades e cem chefes com história própria.</p></a>
-  <a class="card" href="#/wiki/classes"><h3>6 classes</h3><p>Espadachim, assassino, lanceiro, bárbaro, esgrimista e arqueiro, cada um com 10 habilidades, combos secretos e uma habilidade única.</p></a>
+  <a class="card" href="#/wiki/classes"><h3>6 classes</h3><p>Espadachim, assassino, lanceiro, bárbaro, esgrimista e arqueiro, cada um com 16 habilidades numa árvore de três galhos, dois caminhos por golpe, combos secretos e uma habilidade única.</p></a>
   <a class="card" href="#/wiki/masmorras"><h3>Cem torres escondidas</h3><p>Ache a entrada de cada uma. Por dentro, nenhuma repete a outra: alavancas, runas, placas, portais e paredes falsas.</p></a>
   <a class="card" href="#/wiki/missoes"><h3>Missões e segredos</h3><p>História principal, pedidos do campo, eventos na cidade e segredos em cada andar.</p></a>
   <a class="card" href="#/wiki/oficios"><h3>15 ofícios</h3><p>Minere, corte, forje, cozinhe, pesque, cace e plante. Mais de cem receitas.</p></a>
 </div></div></section>
 <section class="band" id="baixar"><div class="wrap">${P.dlbox()}</div></section>`;
 P.dlbox = () => `<div class="dlbox"><div><h2>Baixar o Ichimei Online</h2><dl>
-  <dt>Versão</dt><dd>0.1.137 (modo offline)</dd><dt>Android</dt><dd>7.0 ou mais novo · 77 MB · se atualiza sozinho</dd><dt>Windows</dt><dd>10 ou 11 · 94 MB · um arquivo só, sem instalar</dd><dt>Multijogador</dt><dd>Em breve</dd><dt>SHA-256 do APK</dt><dd style="font-family:monospace;font-size:12px;word-break:break-all">8f73199866c16e9e0dc714f451376d274c932dcd5d3cabdf6f0afd5c84ba9d19</dd></dl>
+  <dt>Versão</dt><dd>0.1.138 (modo offline)</dd><dt>Android</dt><dd>7.0 ou mais novo · 77 MB · se atualiza sozinho</dd><dt>Windows</dt><dd>10 ou 11 · 94 MB · um arquivo só, sem instalar</dd><dt>Multijogador</dt><dd>Em breve</dd><dt>SHA-256 do APK</dt><dd style="font-family:monospace;font-size:12px;word-break:break-all">8f73199866c16e9e0dc714f451376d274c932dcd5d3cabdf6f0afd5c84ba9d19</dd></dl>
   </div><div class="btns" style="flex-direction:column">${IS_PC ? PC_BTN + PLAY_BTN + DL_BTN() : DL_BTN() + PLAY_BTN + PC_BTN}</div></div>`;
 P.baixar = () => `<section class="band"><div class="wrap">${P.dlbox()}
 <h2 style="margin-top:46px">No PC (Windows)</h2><p class="sub">Dois jeitos, os dois jogam offline e guardam o progresso.</p>
@@ -252,24 +252,31 @@ P['wiki:controles'] = () => `<h1>Controles</h1><p class="lead">Todas as teclas p
 <h2>Celular e tela de toque</h2><ul>
 <li><b>Andar:</b> toque e arraste no lado esquerdo da tela. Um controle aparece onde o dedo encostou.</li>
 <li><b>Câmera:</b> arraste no lado direito da tela.</li>
-<li><b>Ações:</b> os botões no canto inferior direito atacam, usam habilidades, poção, investida, rolamento e pulo.</li>
+<li><b>Ações:</b> os botões no canto inferior direito atacam, usam habilidades, poção, investida, rolamento e pulo. O botão ⇄ troca entre os dois conjuntos de habilidades.</li>
 <li><b>Guardar a arma:</b> toque nos três pontinhos, em cima, e no botão da espada.</li>
 <li><b>Voltar do Android:</b> um toque fecha o menu aberto; dois toques rápidos saem do jogo.</li></ul>
 <h2>Arma ao andar</h2><p>No menu do jogo, a opção Arma ao andar tem três jeitos. <b>Abaixada:</b> a arma fica do lado do corpo, fora da vista. <b>À mostra:</b> ela aparece na frente em primeira pessoa. <b>Guardada:</b> vai nas costas ou na cintura e você anda de mão livre. Nos três, ela vem para a mão sozinha quando a briga começa.</p>`;
 
-P['wiki:classes'] = () => `<h1>Classes e habilidades</h1><p class="lead">A classe define a arma, o tipo de armadura e as habilidades. Cada classe tem uma árvore com três ramos: ${D.BRN.map(esc).join(', ')}. A habilidade única não se compra: só ganha quem vence sozinho O Eco, um duelo raro que pode aparecer do nível 20 em diante.</p>
+P['wiki:classes'] = () => `<h1>Classes e habilidades</h1><p class="lead">A classe define a arma, o tipo de armadura e as habilidades. São 16 por classe: 15 numa árvore de três galhos e uma única, que não se compra. Só ganha quem vence sozinho O Eco, um duelo raro que pode aparecer do nível 20 em diante.</p>
+<h2>Como a árvore funciona</h2><ul>
+<li>Você ganha 1 ponto a cada 2 níveis e mais 1 por andar vencido.</li>
+<li>Cada habilidade sobe até o nível 5. Cada nível dá 8% a mais de força e 2% menos recarga.</li>
+<li>No nível 3, a habilidade abre <b>dois caminhos</b>. Escolher um custa 1 ponto. Trocar depois custa ouro.</li>
+<li>Entre as habilidades ficam as passivas da classe. No alto, o <b>Despertar</b> e três estrelas que não têm fim.</li>
+<li><b>Refazer</b> devolve todos os pontos. A primeira vez é de graça; depois custa ouro.</li>
+<li>São dois conjuntos de quatro habilidades. Troque no meio da luta com <span class="kbd">Tab</span> no teclado ou com o botão ⇄ no celular.</li></ul>
 <div class="chip-row">${D.CLK.map(k => `<a href="#cls-${k}" onclick="document.getElementById('cls-${k}').scrollIntoView();return false">${esc(D.CLS[k].n)}</a>`).join('')}</div>
-${D.CLK.map(k => { const c = D.CLS[k], w = D.WT[c.wt]; const tree = D.TREE[k] || [];
+${D.CLK.map(k => { const c = D.CLS[k], w = D.WT[c.wt], tree = D.TREE[k] || [], no = id => tree.find(n => n.id === id) || {}, G = D.BRN[k], ord = (D.SKILLS[k] || []).slice().sort((a, b) => a.uni - b.uni || (no(a.id).br - no(b.id).br) || (a.lv || 0) - (b.lv || 0));
   return `<h2 id="cls-${k}">${esc(c.n)}</h2><p>${esc(c.d)}</p>
-  <dl class="kv"><dt>Arma</dt><dd>${esc(w.n)} · ${esc(w.d)}</dd><dt>Armadura</dt><dd>${esc(c.arm)}</dd><dt>Vida</dt><dd>${Math.round(c.hpK * 100)}% da base</dd><dt>Ataque</dt><dd>${Math.round(c.atkK * 100)}% da base</dd></dl>
-  <h3>Habilidades</h3><div class="tblwrap"><table><thead><tr><th>Habilidade</th><th>Efeito</th><th class="n">Nível</th><th class="n">Recarga</th></tr></thead><tbody>${(D.SKILLS[k] || []).map(s => `<tr><td><b>${esc(s.n)}</b>${s.uni ? ' <span class="tag" style="color:#f2c46a">única</span>' : ''}</td><td>${esc(s.d)}${D.PROVA[s.n] ? ` <span style="color:var(--muted)">Treino do Mestre de Armas: ${esc(D.PROVA[s.n])}.</span>` : ''}</td><td class="n">${s.uni ? 'O Eco' : s.lv || 'árvore'}</td><td class="n">${s.cd} s</td></tr>`).join('')}</tbody></table></div>
+  <dl class="kv"><dt>Arma</dt><dd>${esc(w.n)} · ${esc(w.d)}</dd><dt>Armadura</dt><dd>${esc(c.arm)}</dd><dt>Vida</dt><dd>${Math.round(c.hpK * 100)}% da base</dd><dt>Ataque</dt><dd>${Math.round(c.atkK * 100)}% da base</dd><dt>Galhos</dt><dd>${G.map(esc).join(', ')}</dd></dl>
+  <h3>Habilidades</h3><div class="tblwrap"><table><thead><tr><th>Habilidade</th><th>Efeito e caminhos</th></tr></thead><tbody>${ord.map(s => { const n = no(s.id); return `<tr><td><b>${esc(s.n)}</b><br><span class="tag"${s.uni ? ' style="color:#f2c46a"' : ''}>${s.uni ? 'única' : esc(G[n.br] || '')}</span><br><span style="font-size:13px;color:var(--muted)">${s.uni ? 'O Eco' : 'nível ' + ((n.req && n.req.lv) || s.lv || 1)}<br>recarga ${s.cd} s</span></td><td>${esc(s.d)}${n.cam ? `<br><span style="font-size:14px;color:var(--muted)">${n.cam.map(q => `<b>${esc(q[0])}:</b> ${esc(q[1])}`).join('<br>')}</span>` : ''}${D.PROVA[s.n] ? `<br><span style="font-size:14px;color:var(--muted)">Treino do Mestre de Armas: ${esc(D.PROVA[s.n])}.</span>` : ''}</td></tr>`; }).join('')}</tbody></table></div>
   <h3>Combos</h3><p>Cada classe tem ${D.COMBO[k].length} combos secretos: ${D.COMBO[k].map(c => `<b>${esc(c[0])}</b>`).join(', ')}. Eles saem quando você usa certas habilidades na ordem certa.</p><p class="spoiler" onclick="this.classList.toggle('on')">${D.COMBO[k].map(c => `${esc(c[0])}: ${c[1].map(esc).join(' → ')}`).join('<br>')}</p>
-  <h3>Árvore de talentos</h3><div class="grid3">${D.BRN.map((bn, bi) => `<div class="card"><h3>${esc(bn)}</h3>${tree.filter(n => n.br === bi).map(n => `<p style="margin:0 0 8px"><b style="color:var(--text)">${esc(n.n)}</b>${n.t === 'a' ? ' <span class="tag">ativa</span>' : n.max > 1 ? ` <span class="tag">${n.max} níveis</span>` : ''}<br><span style="font-size:14px">${esc(n.d)}${n.req && n.req.lv ? ` · nível ${n.req.lv}` : ''}</span></p>`).join('')}</div>`).join('')}</div>`; }).join('')}`;
+  <h3>Passivas</h3><div class="grid3">${G.concat('No alto da árvore').map((bn, bi) => `<div class="card"><h3>${esc(bn)}</h3>${tree.filter(n => n.br === bi && n.t !== 'a').map(n => `<p style="margin:0 0 8px"><b style="color:var(--text)">${esc(n.n)}</b>${n.max > 50 ? ' <span class="tag">sem fim</span>' : n.max > 1 ? ` <span class="tag">${n.max} níveis</span>` : ''}<br><span style="font-size:14px">${esc(n.d)}${n.req && n.req.lv ? ` Pede nível ${n.req.lv}.` : ''}</span></p>`).join('')}</div>`).join('')}</div>`; }).join('')}`;
 
 P['wiki:atributos'] = () => `<h1>Atributos e morte</h1><p class="lead">A cada nível você ganha 3 pontos para distribuir no painel de Habilidades (tecla <span class="kbd">N</span>).</p>
 <div class="tblwrap"><table><thead><tr><th>Atributo</th><th>Efeito por ponto</th></tr></thead><tbody>
 <tr><td><b>Força</b></td><td>+0,25% de ataque</td></tr><tr><td><b>Agilidade</b></td><td>+0,05% de velocidade e +0,04% de crítico</td></tr><tr><td><b>Vitalidade</b></td><td>+0,25% de vida</td></tr></tbody></table></div>
-<h2>Pontos de habilidade</h2><p>Os pontos de habilidade vêm com o nível e destravam nós da árvore da sua classe. Alguns nós pedem nível mínimo ou o nó anterior do mesmo ramo.</p>
+<h2>Pontos de habilidade</h2><p>Você ganha 1 ponto a cada 2 níveis e mais 1 por andar vencido. Eles servem para aprender e subir habilidades e passivas da árvore da sua classe. Cada uma pede um nível mínimo e a habilidade anterior do mesmo galho.</p>
 <h2>Morte</h2><p>Ichimei quer dizer “uma vida”. Quando seu personagem morre, ele é apagado e o nome entra no <b>Memorial</b>, com o andar onde caiu, o nível e quantos monstros abateu. Quem chega ao topo e toca o Sino da Aurora também entra no Memorial, como vencedor.</p>
 <h2>Duelos</h2><p>Duelos entre jogadores não matam ninguém. Existem dois modos: <b>Primeiro golpe</b> (vence quem acertar primeiro) e <b>Metade da vida</b> (vence quem tirar metade da barra do outro).</p>`;
 
@@ -366,7 +373,7 @@ P['wiki:itens'] = () => `<h1>Itens</h1><p class="lead">Equipamentos têm encaixe
 <h2>Gemas</h2><div class="tblwrap"><table><thead><tr><th>Gema</th><th>Propriedade</th></tr></thead><tbody>${Object.values(D.GEMS).map(g => `<tr><td><b>${esc(g.n)}</b></td><td>${affTag(g.k)}</td></tr>`).join('')}</tbody></table></div>
 <h2>Forja</h2><p>O ferreiro forja peças novas com metal, essência de chefe e, se quiser, uma gema. Também reforja, encaixa gemas e desmancha o que sobra.</p>
 <div class="tblwrap"><table><thead><tr><th>Metal</th><th class="n">Quantidade</th></tr></thead><tbody>${D.FG_METAL.map(m => `<tr><td>${esc(m.n)}</td><td class="n">${m.q}</td></tr>`).join('')}</tbody></table></div>
-<h2>Consumíveis</h2><ul><li><b>Poção:</b> cura na hora (tecla <span class="kbd">Q</span>).</li><li><b>Elixir:</b> +25% de força por 45 segundos.</li><li><b>Pergaminho:</b> leva de volta à cidade.</li><li><b>Comidas e bebidas:</b> feitas por cozinheiros e padeiros, dão bônus temporários.</li></ul>`;
+<h2>Consumíveis</h2><ul><li><b>Poção:</b> cura 20% da vida na hora e mais 25% em 4 segundos (tecla <span class="kbd">Q</span>). Depois de beber uma, espere 8 segundos para a próxima.</li><li><b>Elixir:</b> +25% de força por 45 segundos.</li><li><b>Pergaminho:</b> leva de volta à cidade.</li><li><b>Comidas e bebidas:</b> feitas por cozinheiros e padeiros, dão bônus temporários.</li></ul>`;
 
 P['wiki:unicos'] = () => { const q = norm(S.uq || ''); const rows = UNIQ.filter(u => !q || norm(u.name).includes(q) || norm(u.from).includes(q));
   return `<h1>Itens únicos</h1><p class="lead">${fmt(UNIQ.length)} itens com nome próprio. Chefes deixam cair os deles sempre. Monstros raros e nomeados têm uma chance.</p>
